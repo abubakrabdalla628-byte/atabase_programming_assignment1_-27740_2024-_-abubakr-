@@ -1,0 +1,66 @@
+-- Simple CTE
+
+WITH ExpensiveProducts AS
+(
+SELECT *
+FROM Products
+WHERE price > 400
+)
+SELECT *
+FROM ExpensiveProducts;
+
+
+
+-- Multiple CTE
+
+WITH ProductSales AS
+(
+SELECT product_id,
+SUM(quantity) total_quantity
+FROM Sales
+GROUP BY product_id
+),
+ProductInfo AS
+(
+SELECT p.product_name,
+ps.total_quantity
+FROM Products p
+JOIN ProductSales ps
+ON p.product_id = ps.product_id
+)
+SELECT *
+FROM ProductInfo;
+
+
+
+-- Aggregation CTE
+
+WITH TotalSales AS
+(
+SELECT product_id,
+SUM(quantity) total_sold
+FROM Sales
+GROUP BY product_id
+)
+SELECT *
+FROM TotalSales;
+
+
+
+-- JOIN CTE
+
+WITH SalesDetails AS
+(
+SELECT
+s.sale_id,
+c.customer_name,
+p.product_name,
+s.quantity
+FROM Sales s
+JOIN Customers c
+ON s.customer_id=c.customer_id
+JOIN Products p
+ON s.product_id=p.product_id
+)
+SELECT *
+FROM SalesDetails;

@@ -1,0 +1,37 @@
+-- Ranking Functions
+
+SELECT product_name, price,
+ROW_NUMBER() OVER(ORDER BY price DESC) AS row_num,
+RANK() OVER(ORDER BY price DESC) AS rank_num,
+DENSE_RANK() OVER(ORDER BY price DESC) AS dense_rank,
+PERCENT_RANK() OVER(ORDER BY price) AS percent_rank
+FROM Products;
+
+
+
+-- Aggregate Window Functions
+
+SELECT product_name, price,
+SUM(price) OVER() AS total_price,
+AVG(price) OVER() AS average_price,
+MIN(price) OVER() AS minimum_price,
+MAX(price) OVER() AS maximum_price
+FROM Products;
+
+
+
+-- Navigation Functions
+
+SELECT product_name, price,
+LAG(price) OVER(ORDER BY price) AS previous_price,
+LEAD(price) OVER(ORDER BY price) AS next_price
+FROM Products;
+
+
+
+-- Distribution Functions
+
+SELECT product_name, price,
+NTILE(3) OVER(ORDER BY price) AS price_group,
+CUME_DIST() OVER(ORDER BY price) AS distribution
+FROM Products;
